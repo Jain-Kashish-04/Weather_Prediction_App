@@ -293,7 +293,39 @@
 		</div>
 
 		<script>
-	
+			async function getWeather(){
+				
+				let city = document.getElementById('city').value.trim();
+				let apiKey = "41cf3513a59e44c0a08122542262412" ;
+				let message = document.getElementById('message');
+				let weather = document.getElementById('weather');
+			
+				if(city === ""){
+					document.getElementById('message').innerHTML = "Please enter a city name";
+					document.getElementById('weather').style.display = "none";
+					return;
+				}else{
+					document.getElementById('message').innerHTML = "Fetching Weather";
+					document.getElementById('weather').style.display = "none";
+				}
+				let response = await fetch(
+					'https://api.weatherapi.com/v1/current.json?key=41cf3513a59e44c0a08122542262412&q=India'
+				);
+				
+				let data = await res.json();
+				
+				if(data.error){
+					document.getElementById('message').innerHTML = "City not found";
+					return;
+				}
+				
+				document.getElementById('location').innerHTML = "";
+				
+				
+				
+				
+			
+			}
 	
 	
 		</script>
