@@ -309,24 +309,54 @@
 					document.getElementById('weather').style.display = "none";
 				}
 				let response = await fetch(
-					'https://api.weatherapi.com/v1/current.json?key=41cf3513a59e44c0a08122542262412&q=India'
+					`https://api.weatherapi.com/v1/current.json?key=41cf3513a59e44c0a08122542262412&q= ${(city)}`
+		
 				);
 				
-				let data = await res.json();
+				let data = await response.json();
 				
 				if(data.error){
 					document.getElementById('message').innerHTML = "City not found";
 					return;
 				}
 				
-				document.getElementById('location').innerHTML = "";
+				<!-- document.getElementById('location').innerHTML = data.location.name + " , " + data.location.country; -->
+				<!-- document.getElementById('date').innerHTML = data.location.localtime; -->
+				<!-- document.getElementById("icon").src ="https:" + data.current.condition.icon; -->
+				<!-- document.getElementById("temperature").innerHTML = data.current.temp_c + "°C"; -->
+				<!-- document.getElementById("condition").innerHTML = data.current.condition.text; -->
+				<!-- document.getElementById("feels").innerHTML = "Feels like " + data.current.feelslike_c + "°C"; -->
+				<!-- document.getElementById("humidity").innerHTML = data.current.humidity + "%"; -->
+				<!-- document.getElementById("wind").innerHTML = data.current.wind_kph + "km/h"; -->
+				<!-- document.getElementById("pressure").innerHTML = data.current.pressure_mb + " mb "; -->
+				<!-- document.getElementById("uv").innerHTML = data.current.uv; -->
 				
+				let weatherData = {
+					location : data.location.name + " , " + data.location.country ,
+					date : data.location.localtime,
+					temperature : data.current.temp_c + "°C" ,
+					condition : data.current.condition.text,
+					feels: "Feels like " + data.current.feelslike_c + "°C" ,
+					humidity: data.current.humidity + "%" ,
+					wind: data.current.wind_kph + "km/h" ,
+					pressure: data.current.pressure_mb + " mb " ,
+					uv :  data.current.uv
+				};
 				
+				for(let id in weatherData){
+					document.getElementById(id).innerHTML = weatherData[id];
+				}
 				
-				
-			
+				document.getElementById("icon").src ="https:" + data.current.condition.icon;
+				document.getElementById('message').innerHTML = "Weather updated Successfully"
+				document.getElementById('weather').style.display = "block";
 			}
-	
+			
+			document.getElementById("city").addEventListener("keypress" , function(){
+				if(event.key === "Enter"){
+					getWeather();
+				}
+			});
 	
 		</script>
 	</body>
