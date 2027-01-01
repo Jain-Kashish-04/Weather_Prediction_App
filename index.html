@@ -320,36 +320,27 @@
 					return;
 				}
 				
-				<!-- document.getElementById('location').innerHTML = data.location.name + " , " + data.location.country; -->
-				<!-- document.getElementById('date').innerHTML = data.location.localtime; -->
-				<!-- document.getElementById("icon").src ="https:" + data.current.condition.icon; -->
-				<!-- document.getElementById("temperature").innerHTML = data.current.temp_c + "°C"; -->
-				<!-- document.getElementById("condition").innerHTML = data.current.condition.text; -->
-				<!-- document.getElementById("feels").innerHTML = "Feels like " + data.current.feelslike_c + "°C"; -->
-				<!-- document.getElementById("humidity").innerHTML = data.current.humidity + "%"; -->
-				<!-- document.getElementById("wind").innerHTML = data.current.wind_kph + "km/h"; -->
-				<!-- document.getElementById("pressure").innerHTML = data.current.pressure_mb + " mb "; -->
-				<!-- document.getElementById("uv").innerHTML = data.current.uv; -->
-				
-				let weatherData = {
-					location : data.location.name + " , " + data.location.country ,
-					date : data.location.localtime,
-					temperature : data.current.temp_c + "°C" ,
-					condition : data.current.condition.text,
-					feels: "Feels like " + data.current.feelslike_c + "°C" ,
-					humidity: data.current.humidity + "%" ,
-					wind: data.current.wind_kph + "km/h" ,
-					pressure: data.current.pressure_mb + " mb " ,
-					uv :  data.current.uv
-				};
-				
-				for(let id in weatherData){
-					document.getElementById(id).innerHTML = weatherData[id];
-				}
-				
-				document.getElementById("icon").src ="https:" + data.current.condition.icon;
-				document.getElementById('message').innerHTML = "Weather updated Successfully"
-				document.getElementById('weather').style.display = "block";
+			document.getElementById("weather").innerHTML = `
+             
+				<div class="main-weather">
+                    <h3> ${data.location.name}, ${data.location.country}</h3>
+                    <p class="date">${data.location.localtime}</p>
+                    <img class="icon" src="https:${data.current.condition.icon}" alt="Weather Icon">
+                    <h2 class="temperature">${data.current.temp_c}°C</h2>
+                    <p class="condition">${data.current.condition.text}</p>
+                    <p class="feels"> Feels like ${data.current.feelslike_c}°C </p>
+                </div>
+
+                <div class="details">
+                    <div class="card"> <p>Humidity</p> <h3>${data.current.humidity}%</h3> </div>
+                    <div class="card"> <p>Wind Speed</p> <h3>${data.current.wind_kph} km/h</h3> </div>
+                    <div class="card"> <p>Pressure</p> <h3>${data.current.pressure_mb} mb</h3></div>
+                    <div class="card"> <p>UV Index</p> <h3>${data.current.uv}</h3> </div>
+                </div>
+            `;
+
+            document.getElementById("message").innerHTML = "Weather updated successfully!";
+            document.getElementById("weather").style.display = "block";
 			}
 			
 			document.getElementById("city").addEventListener("keypress" , function(){
